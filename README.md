@@ -1,5 +1,6 @@
 Activity 1: Conversion of infix to postfix expression
 Create an application that allows the user to do the following:
+
 ● Input an infix expression and output a table of values as well as its equivalent converted postfix
 expression similar to the one shown in class(See Review notes(I) below)
 
