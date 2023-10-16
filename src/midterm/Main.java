@@ -33,6 +33,6 @@ public class Main {
             default:
                 System.out.println("Invalid Input.");
         }
-        System.out.println();
+        System.out.println("push the ");
     }
 }
