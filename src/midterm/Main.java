@@ -7,7 +7,6 @@ public class Main {
     public static void main(String[] args) {
 
         displayMenu();
-        System.out.println("This is part of the initial commit. Delete when necessary");
 
     }
 
@@ -19,7 +18,13 @@ public class Main {
         System.out.println("| 3) Exit                      |");
         System.out.println("================================");
         System.out.print("Enter your choice: ");
-        int userChoice = userInput.nextInt();
+
+        int userChoice = 0;
+        try {
+            userChoice = userInput.nextInt();
+        } catch(InputMismatchException e){
+            e.printStackTrace();
+        }
 
         switch (userChoice) {
             case 1:
@@ -29,10 +34,11 @@ public class Main {
                 System.out.println("=====----Postfix to Infix----=====");
                 break;
             case 3:
-                System.out.println("Exit the program...");
+                System.out.println("Exiting the program...");
             default:
                 System.out.println("Invalid Input.");
         }
         System.out.println("push the ");
     }
+
 }
