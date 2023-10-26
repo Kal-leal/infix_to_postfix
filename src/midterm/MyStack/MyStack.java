@@ -1,27 +1,28 @@
 package midterm.MyStack;
 
-public class MyStack<T> implements MyStackInterface<T>{
+public class MyStack<T> implements MyStackInterface<T> {
     private Node<T> top;
     private int count;
-    public MyStack(){
-        top=null;
-        count=0;
+
+    public MyStack() {
+        top = null;
+        count = 0;
     }
-    public void push(T item ){
+
+    public void push(T item) {
         Node<T> newNode = new Node<T>(item, null);
         if (isEmpty()) {
             top = newNode;
-        }
-
-        else {
+        } else {
             newNode.setNext(top);
             top = newNode;
         }
-        count +=1;
+        count += 1;
         return;
     }
-    public T pop() throws StackUnderflowException{
-        T topElement=null;
+
+    public T pop() throws StackUnderflowException {
+        T topElement = null;
         if (isEmpty())
             throw new StackUnderflowException("Stack is empty");
         else {
@@ -35,8 +36,9 @@ public class MyStack<T> implements MyStackInterface<T>{
         }
         return topElement;
     }
+
     public T peek() throws StackUnderflowException {
-        T topElement=null;
+        T topElement = null;
         if (isEmpty())
             throw new StackUnderflowException("Stack is empty");
         else {
@@ -46,12 +48,12 @@ public class MyStack<T> implements MyStackInterface<T>{
     }
 
 
-    public int size(){
+    public int size() {
         return count;
     }
 
 
-    public boolean isEmpty(){
+    public boolean isEmpty() {
         return count == 0;
     }
 }

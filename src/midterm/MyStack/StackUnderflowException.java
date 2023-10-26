@@ -1,7 +1,7 @@
 package midterm.MyStack;
 
-public class StackUnderflowException extends Exception{
-    public StackUnderflowException(String message){
+public class StackUnderflowException extends Exception {
+    public StackUnderflowException(String message) {
         super(message);
     }
 }

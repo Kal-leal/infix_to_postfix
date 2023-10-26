@@ -1,5 +1,5 @@
 package midterm.OperatorPrecedence;
 
-public class Infix {
+public class PostfixEval {
 
 }
