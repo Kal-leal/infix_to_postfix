@@ -78,6 +78,7 @@ public class Main {
         System.out.println("=====----Postfix Evaluation----=====");
         String postfixExpression;
         System.out.print("Enter the postfix expression you want to evaluate: ");
+        userInput.nextLine(); // Consume the newline character from the previous input
         postfixExpression = userInput.nextLine();
 
         // Create an instance of PostfixEval
@@ -90,7 +91,6 @@ public class Main {
             System.out.println("Error during postfix evaluation: " + e.getMessage());
         }
     }
-
 }
 
 
