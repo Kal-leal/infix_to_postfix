@@ -56,4 +56,16 @@ public class MyStack<T> implements MyStackInterface<T> {
     public boolean isEmpty() {
         return count == 0;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder();
+        Node<T> current = top;
+        while (current != null) {
+            result.append(current.getDatum()).append(" ");
+            current = current.getNext();
+        }
+        return result.toString();
+    }
+
 }
