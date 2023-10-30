@@ -14,6 +14,9 @@ public class InfixToPostfix {
     {
         char symbol;
         String postfix = "";
+        String operatorStack = ""; // Store the operator stack for the table
+        System.out.printf("%-25s%-25s%-25s\n", "Symbol", "Postfix Expression", "Operator Stack");
+
         for (int i = 0; i < infix.length(); ++i)
 //while there is input to be read
         {
@@ -39,6 +42,11 @@ public class InfixToPostfix {
                     postfix = postfix + operators.pop();
                 operators.push(symbol);
             }
+            operatorStack = operators.toString(); // Get the operator stack as a string
+            operatorStack = operatorStack.replaceAll("[\\[\\],]", ""); // Remove brackets and commas
+
+            System.out.printf("%-25s%-25s%-25s\n", symbol, postfix, operatorStack);
+
         }
         while (!operators.isEmpty())
             postfix = postfix + operators.pop();

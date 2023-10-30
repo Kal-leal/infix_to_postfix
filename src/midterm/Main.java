@@ -72,7 +72,7 @@ public class Main {
         System.out.println("=====----Postfix Evaluation----=====");
         String postfixExpression;
         System.out.print("Enter the postfix expression you want to evaluate: ");
-        postfixExpression = userInput.next();
+        postfixExpression = userInput.nextLine();
 
         // Create an instance of PostfixEval
         PostfixEval postfixEvaluator = new PostfixEval();
