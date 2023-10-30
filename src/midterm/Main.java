@@ -62,9 +62,9 @@ public class Main {
     public static void convertInfixToPostfix() throws StackUnderflowException {
         System.out.println("\n======----Infix to Postfix----======");
         String infix;
-        System.out.print("Enter the infix expression you want to convert:  ");
+        System.out.print("Enter the infix expression you want to convert: ");
         infix = userInput.next();
-        System.out.println(" -> Postfix expression for the given infix is : " + toPostfix(infix));
+        System.out.println("\n -> Postfix expression for the given infix is : " + toPostfix(infix));
         System.out.println();
     }
 
