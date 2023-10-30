@@ -1,86 +1,89 @@
 package midterm;
 
 import midterm.MyStack.StackUnderflowException;
-
-import java.util.*;
+import midterm.OperatorPrecedence.PostfixEval;
+import midterm.OperatorPrecedence.StackException;
 
 import static midterm.OperatorPrecedence.InfixToPostfix.toPostfix;
-
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) throws StackUnderflowException {
+    static Scanner userInput = new Scanner(System.in);
 
-        displayMenu();
-        userInput();
-        choice();
+    public static void main(String[] args) throws StackUnderflowException, StackException {
+        int userChoice;
+        do {
+            displayMenu();
+            userChoice = getUserChoice();
 
+            switch (userChoice) {
+                case 1:
+                    convertInfixToPostfix();
+                    break;
+                case 2:
+                    postfixEvaluator();
+                    break;
+                case 3:
+                    System.out.println("Exiting the program...");
+                    break;
+                default:
+                    System.out.println("Invalid Input. Please choose 1, 2, or 3.");
+            }
+        } while (userChoice != 3);
     }
 
-    static Scanner userInput = new Scanner(System.in);
-    static int userChoice = 0;
-
-    public static void displayMenu() throws StackUnderflowException {
-
+    public static void displayMenu() {
         System.out.println("==========----Menu----==========");
         System.out.println("| 1) Infix to Postfix          |");
         System.out.println("| 2) Postfix Evaluation        |");
         System.out.println("| 3) Exit                      |");
         System.out.println("================================");
-        System.out.print("Enter your choice: ");
-
-
     }
 
-    public static void choice() throws StackUnderflowException {
-        do {
-            switch (userChoice) {
-                case 1:
-                    System.out.println("=====----Infix to Postfix----=====");
-                    String infix = null;
-                    System.out.print("\n Enter the infix expression you want to convert: ");
-                    infix = userInput.next();
-                    System.out.println("Postfix expression for the given infix is : " + toPostfix(infix));
-                    loopCheck();
-                    break;
-                case 2:
-                    System.out.println("=====----Postfix Evaluation----=====");
-                    break;
-                case 3:
-                    System.out.println("Exiting the program...");
-                default:
-                    System.out.println("Invalid Input.");
+    public static int getUserChoice() {
+        int choice;
+        while (true) {
+            System.out.print("Enter your choice: ");
+            try {
+                choice = userInput.nextInt();
+                if (choice >= 1 && choice <= 3) {
+                    return choice;
+                } else {
+                    System.out.println("Invalid Input. Please choose 1, 2, or 3.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid Input. Please choose 1, 2, or 3.");
+                userInput.nextLine(); // Consume the invalid input
             }
-
-        } while (userChoice != 3);
+        }
     }
 
+    public static void convertInfixToPostfix() throws StackUnderflowException {
+        System.out.println("\n======----Infix to Postfix----======");
+        String infix;
+        System.out.print("Enter the infix expression you want to convert:  ");
+        infix = userInput.next();
+        System.out.println(" -> Postfix expression for the given infix is : " + toPostfix(infix));
+        System.out.println();
+    }
 
-    public static void userInput() {
+    public static void postfixEvaluator() throws StackUnderflowException, StackException {
+        System.out.println("=====----Postfix Evaluation----=====");
+        String postfixExpression;
+        System.out.print("Enter the postfix expression you want to evaluate: ");
+        postfixExpression = userInput.next();
+
+        // Create an instance of PostfixEval
+        PostfixEval postfixEvaluator = new PostfixEval();
 
         try {
-            userChoice = userInput.nextInt();
-        } catch (InputMismatchException e) {
-            e.printStackTrace();
+            // Call the evaluate method to perform postfix evaluation
+            postfixEvaluator.evaluate(postfixExpression);
+        } catch (StackException e) {
+            System.out.println("Error during postfix evaluation: " + e.getMessage());
         }
     }
-
-    public static void loopCheck() throws StackUnderflowException {
-        System.out.println("\n==========----Menu----==========");
-        System.out.println("\n| 1) Input another Infix       |");
-        System.out.println("\n| 2) Return                    |");
-        System.out.println("\n================================");
-        int userChoice = userInput.nextInt();
-
-        if (userChoice == 1){
-            choice();
-        }if (userChoice == 2){
-            return;
-        } else {
-            System.out.println("Please input 1-2 only!");
-        }
-
-    }
-
 }
 
 
