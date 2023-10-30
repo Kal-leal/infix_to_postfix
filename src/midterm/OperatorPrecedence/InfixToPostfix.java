@@ -37,7 +37,7 @@ public class InfixToPostfix {
                 } else if (isOperator(symbol)) {
 //print operators occurring before it that have greater precedence
                     while (!operators.isEmpty() && !((Character) operators.peek() == '(') && prec(symbol) <= prec((Character) operators.peek())) {
-                        postfix = postfix + operators.pop();
+                        postfix = postfix + operators.pop() + " ";
                     }
                     operators.push(symbol);
                 }
