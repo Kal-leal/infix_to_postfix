@@ -13,7 +13,7 @@ public class PostfixEval {
         operandStack = new MyStack<>();
     }
 
-    public void evaluate(String postfixExpression) throws StackUnderflowException {
+    public void evaluate(String postfixExpression) throws StackUnderflowException, StackException {
         int operandStackShortener;
         String[] tokens = postfixExpression.split(" ");
         String operandStackString = "";
@@ -45,11 +45,40 @@ public class PostfixEval {
         System.out.println("\nValue of the evaluated postfix expression:\t" + operandStack.pop());
     }
 
-    private String equate(String operand1, String operand2, String symbol) {
-        return operand1;
+    private String equate(String operand1, String operand2, String operator) throws StackException {
+        double operand1Value = Double.parseDouble(operand1);
+        double operand2Value = Double.parseDouble(operand2);
+        double result;
+        switch (operator) {
+            case "+":
+                result = operand1Value + operand2Value;
+                break;
+            case "-":
+                result = operand1Value - operand2Value;
+                break;
+            case "*":
+                result = operand1Value * operand2Value;
+                break;
+            case "/":
+                result = operand1Value / operand2Value;
+                break;
+            case "^":
+                result = Math.pow(operand1Value, operand2Value);
+                break;
+            case "**":
+                result = Math.pow(operand1Value, operand2Value);
+                break;
+            default:
+                throw new StackException("Unexpected value: " + operator);
+        }
+        return (int) result + "";
     }
 
-    private boolean isOperator(String symbol) {
+    private boolean isOperator(String token) {
+        for (String i : operators) {
+            if (token.equalsIgnoreCase(i))
+                return true;
+        }
         return false;
     }
 }
