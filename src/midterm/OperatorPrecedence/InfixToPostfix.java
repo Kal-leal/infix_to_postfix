@@ -6,9 +6,6 @@ public class InfixToPostfix {
     static MyStack operators = new MyStack();
     public static String infix = null;
 
-
-
-
     public static String toPostfix(String infix) throws StackUnderflowException
 //converts an infix expression to postfix
     {

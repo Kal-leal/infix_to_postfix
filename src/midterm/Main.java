@@ -63,9 +63,15 @@ public class Main {
         System.out.println("\n======----Infix to Postfix----======");
         String infix;
         System.out.print("Enter the infix expression you want to convert: ");
-        infix = userInput.next();
-        System.out.println("\n -> Postfix expression for the given infix is : " + toPostfix(infix));
-        System.out.println();
+        userInput.nextLine(); // Consume the newline character from the previous input
+        infix = userInput.nextLine();
+
+        if (infix.contains(" ")) {
+            System.out.println("Error: Input should not have spaces.");
+        } else {
+            String postfixExpression = toPostfix(infix);
+            System.out.println("\n -> Postfix expression for the given infix is : " + postfixExpression);
+        }        System.out.println();
     }
 
     public static void postfixEvaluator() throws StackUnderflowException, StackException {
@@ -84,6 +90,7 @@ public class Main {
             System.out.println("Error during postfix evaluation: " + e.getMessage());
         }
     }
+
 }
 
 
