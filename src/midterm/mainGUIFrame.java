@@ -3,6 +3,11 @@ import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import midterm.MyStack.StackUnderflowException;
+import midterm.OperatorPrecedence.InfixToPostfix;
+import midterm.OperatorPrecedence.StackException;
+
 public class mainGUIFrame extends JFrame implements ActionListener{
     private TitledBorder nameLine;
     private JPanel mainPanel;
@@ -12,6 +17,7 @@ public class mainGUIFrame extends JFrame implements ActionListener{
 
     public mainGUIFrame() {
         mainPanel = new JPanel();
+        mainPanel.setLayout(null);
         nameLine = BorderFactory.createTitledBorder("Infix to Postfix");
         nameLine.setTitleJustification(TitledBorder.CENTER);
         mainPanel.setBorder(nameLine);
@@ -22,14 +28,16 @@ public class mainGUIFrame extends JFrame implements ActionListener{
         infixText.setBounds(175, 80, 165, 25);
 
         convert1 = new JRadioButton("Infix to Postfix");
-        convert1.setBounds(65, 150, 100, 25);
+        convert1.setBounds(50, 130, 150, 25);
+        convert1.addActionListener(this::actionPerformed);
         evaluate1 = new JRadioButton("Evaluate Postfix");
-        evaluate1.setBounds(85, 150, 100, 25);
+        evaluate1.setBounds(197, 130, 150, 25);
 
         postfixLabel = new JLabel("Postfix Expression:");
-        postfixLabel.setBounds(50, 180, 150, 25);
+        postfixLabel.setBounds(50, 200, 150, 25);
         postfixText = new JTextField();
-        postfixText.setBounds(175, 180, 165, 25);
+        postfixText.setBounds(175, 200, 165, 25);
+
 
         mainPanel.add(infixLabel);
         mainPanel.add(infixText);
@@ -39,15 +47,32 @@ public class mainGUIFrame extends JFrame implements ActionListener{
         mainPanel.add(postfixText);
         mainPanel.add(new JLabel());
 
-        setTitle("Home");
+        setTitle("Expression Converter");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setResizable(false);
-        setBounds(300, 250, 400, 300);
+        setResizable(true);
+        setBounds(200, 200, 400, 300);
         setContentPane(mainPanel);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
 
+        if(e.getSource() == convert1) {
+            String enterInfix = infixText.getText();
+
+            try{
+                String postfixEx = InfixToPostfix.toPostfix(enterInfix);
+                postfixText.setText(postfixEx);
+            } catch (StackUnderflowException ex) {
+                JOptionPane.showMessageDialog(this, "ERROR: CANNOT BE CONVERTED.", "Error", JOptionPane.ERROR_MESSAGE);
+
+            }
+        }
+    }
+
+
+    public static void main(String[] args) {
+        mainGUIFrame hello = new mainGUIFrame();
+        hello.setVisible(true);
     }
 }
