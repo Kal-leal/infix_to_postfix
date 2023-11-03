@@ -3,14 +3,21 @@ package midterm.OperatorPrecedence;
 import midterm.MyStack.MyStack;
 import midterm.MyStack.StackUnderflowException;
 
+import javax.swing.*;
+
 public class PostfixEval {
+
+    private JTextArea postfixEvaluate;
+    private StringBuilder postfixTable;
 
     MyStack<String> operandStack;
     String[] operators = {"*", "-", "+", "/", "^", "**", "(", ")"};
 
 
-    public PostfixEval() {
+    public PostfixEval(JTextArea displayTable) {
+        this.postfixEvaluate = displayTable;
         operandStack = new MyStack<>();
+        postfixTable = new StringBuilder(); // Initialize the evaluation table
     }
 
     public void evaluate(String postfixExpression) throws StackUnderflowException, StackException {
@@ -19,14 +26,27 @@ public class PostfixEval {
         String operandStackString = "";
         String operand1 = "";
         String operand2 = "";
-        System.out.printf("%-10s %-15s %-15s %-10s %-15s\n", "Symbol", "Operand 1", "Operator 2", "Value", "Operand Stack");
+
+        postfixTable = new StringBuilder(); // Initialize the evaluation table
+
+        postfixTable.append(String.format("%-10s %-25s %-25s %-10s %-20s\n", "Symbol", "Postfix Expression", "Operator Stack", "Value", "Operand Stack"));
+
         for (String symbol : tokens) {
             if (!isOperator(symbol)) {
-                operandStack.push(symbol);
-                operandStackString += operandStack.peek();
-                System.out.printf("%-10s %-15s %-15s %-10s %-15s\n", symbol, operand1, operand2, operandStack.peek(), operandStackString);
-                operandStackString += ",";
+                if (isNumeric(symbol)) {
+                    operandStack.push(symbol);
+                    operandStackString += symbol;
+                    postfixTable.append(String.format("%-10s %-25s %-25s %-10s %-20s\n", symbol, postfixExpression, operandStackString, "", operandStackString));
+                } else {
+                    // Handle the case of an invalid operand (non-numeric)
+                    JOptionPane.showMessageDialog(postfixEvaluate, "Invalid operand encountered: " + symbol, "Error", JOptionPane.ERROR_MESSAGE);
+                    return; // Exit the method
+                }
             } else {
+                if (operandStack.size() < 2) {
+                    throw new StackException("Not enough operands for operator: " + symbol);
+                }
+
                 operandStackShortener = 4;
                 operand2 = operandStack.pop();
                 operand1 = operandStack.pop();
@@ -38,12 +58,29 @@ public class PostfixEval {
                 }
                 operandStackString = operandStackString.substring(0, operandStackString.length() - operandStackShortener);
                 operandStackString += operandStack.peek();
-                System.out.printf("%-10s %-15s %-15s %-10s %-15s\n", symbol, operand1, operand2, operandStack.peek(), operandStackString);
-                operandStackString += ",";
+                postfixTable.append(String.format("%-10s %-25s %-25s %-10s %-20s\n", symbol, postfixExpression, operandStackString, operandStack.peek(), operandStackString));
             }
         }
-        System.out.println("\nValue of the evaluated postfix expression:\t" + operandStack.pop());
+
+        if (operandStack.size() != 1) {
+            throw new StackException("Invalid postfix expression: " + postfixExpression);
+        }
+
+        postfixTable.append(String.format("\nValue of the evaluated postfix expression:\t" + operandStack.peek()));
+        postfixEvaluate.setText(postfixTable.toString());
+        System.out.println(postfixTable.toString());
     }
+
+    private boolean isNumeric(String str) {
+        try {
+            Double.parseDouble(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+
 
     private String equate(String operand1, String operand2, String operator) throws StackException {
         double operand1Value = Double.parseDouble(operand1);
@@ -80,5 +117,9 @@ public class PostfixEval {
                 return true;
         }
         return false;
+    }
+
+    public String getPostfixTable() {
+        return postfixTable.toString();
     }
 }
