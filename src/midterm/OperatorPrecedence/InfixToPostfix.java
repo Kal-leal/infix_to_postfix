@@ -1,4 +1,5 @@
 package midterm.OperatorPrecedence;
+
 import midterm.MyStack.MyStack;
 import midterm.MyStack.StackUnderflowException;
 
@@ -10,7 +11,7 @@ public class InfixToPostfix {
 //converts an infix expression to postfix
     {
         char symbol;
-        String postfix = new String();
+        String postfix = "";
         String operatorStack = ""; // Store the operator stack for the table
         System.out.println("\n--------------------------------------------------------------------");
         System.out.printf("%-20s %-30s %-30s\n", "| Symbol", "Postfix Expression", "Operator Stack |");
@@ -54,10 +55,10 @@ public class InfixToPostfix {
             while (!operators.isEmpty()) {
                 postfix = postfix + operators.pop();
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             return "Error: Invalid Expression / Cannot be converted to Postfix Expression!";
         }
-        return postfix.toString().trim();
+        return postfix.trim();
     }
 
     static boolean isOperator(char x) {

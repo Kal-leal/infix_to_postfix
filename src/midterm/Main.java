@@ -5,6 +5,7 @@ import midterm.OperatorPrecedence.PostfixEval;
 import midterm.OperatorPrecedence.StackException;
 
 import static midterm.OperatorPrecedence.InfixToPostfix.toPostfix;
+
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -71,7 +72,8 @@ public class Main {
         } else {
             String postfixExpression = toPostfix(infix);
             System.out.println("\n -> Postfix expression for the given infix is : " + postfixExpression);
-        }        System.out.println();
+        }
+        System.out.println();
     }
 
     public static void postfixEvaluator() throws StackUnderflowException, StackException {
