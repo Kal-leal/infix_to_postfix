@@ -21,18 +21,24 @@ public class PostfixEval {
     }
 
     public void evaluate(String postfixExpression) throws StackUnderflowException, StackException {
+        // Split the postfix expression into tokens
         String[] tokens = postfixExpression.split(" ");
+
+        // Initialize the postfixTable for displaying the evaluation steps
         postfixTable = new StringBuilder();
         postfixTable.append(String.format("%-10s %-20s %-20s %-10s %-10s\n", "Symbol", "Operand 1", "Operator 2", "Value", "Operand Stack"));
         for (String symbol : tokens) {
             if (!isOperator(symbol)) {
+                // If it's not an operator, push it onto the operand stack
                 operandStack.push(symbol);
                 postfixTable.append(String.format("%-10s %-20s %-20s %-10s %-10s\n",
                         symbol, "", "", "", operandStack.peek()));
             } else {
                 if (operandStack.size() < 2) {
+                    // Not enough operands for the current operator
                     throw new StackException("Not enough operands for operator: " + symbol);
                 }
+                // Pop two operands, evaluate, and push the result back onto the stack
                 String operand2 = operandStack.pop();
                 String operand1 = operandStack.pop();
                 String result = equate(operand1, operand2, symbol);
@@ -43,6 +49,7 @@ public class PostfixEval {
         }
 
         if (operandStack.size() != 1) {
+            // If there are more than one value on the operand stack, it's an invalid expression
             throw new StackException("Invalid postfix expression: " + postfixExpression);
         }
 
