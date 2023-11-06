@@ -88,7 +88,7 @@ public class PostfixEval {
             default:
                 throw new StackException("Unexpected value: " + operator);
         }
-        return (int) result + "";
+        return String.format("%.2f", result);
     }
 
     private boolean isOperator(String token) {
