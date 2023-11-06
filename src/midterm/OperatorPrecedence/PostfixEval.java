@@ -17,20 +17,13 @@ public class PostfixEval {
     public PostfixEval(JTextArea displayTable) {
         this.postfixEvaluate = displayTable;
         operandStack = new MyStack<>();
-        postfixTable = new StringBuilder(); // Initialize the evaluation table
+        postfixTable = new StringBuilder();
     }
 
     public void evaluate(String postfixExpression) throws StackUnderflowException, StackException {
-        int operandStackShortener;
         String[] tokens = postfixExpression.split(" ");
-        String operandStackString = "";
-        String operand1 = "";
-        String operand2 = "";
-
-        postfixTable = new StringBuilder(); // Initialize the evaluation table
-
-        postfixTable.append(String.format("%-10s %-25s %-25s %-10s %-20s\n", "Symbol", "Postfix Expression", "Operator Stack", "Value", "Operand Stack"));
-
+        postfixTable = new StringBuilder();
+        postfixTable.append(String.format("%-10s %-20s %-20s %-10s %-10s\n", "Symbol", "Operand 1", "Operator 2", "Value", "Operand Stack"));
         for (String symbol : tokens) {
             if (!isOperator(symbol)) {
                 if (isNumeric(symbol)) {
