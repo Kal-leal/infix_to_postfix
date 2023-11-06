@@ -9,25 +9,29 @@ import midterm.MyStack.StackUnderflowException;
 import midterm.OperatorPrecedence.StackException;
 import midterm.OperatorPrecedence.InfixToPostfix;
 import midterm.OperatorPrecedence.PostfixEval;
-public class mainGUI extends JFrame implements ActionListener{
-    private TitledBorder boarderLine;
-    private JPanel mainPanel;
-    private JLabel infixLabel, postfixLabel;
+
+/**
+ * This MainGUI class represents the interface of converting infix expression
+ *  to postfix expression.
+ */
+public class MainGUI extends JFrame implements ActionListener{
     private JTextField infixText, postfixText;
     private JButton convertToPostfix;
-    private TitledBorder evalBorder;
     private JTextArea displayPostfixEval;
-    private JScrollPane textScroll;
     private PostfixEval displayText;
 
-    public mainGUI() {
-        mainPanel = new JPanel();
+    public MainGUI() {
+        buildComponents();
+    }
+
+    private void buildComponents() {
+        JPanel mainPanel = new JPanel();
         mainPanel.setLayout(null);
-        boarderLine = new TitledBorder(BorderFactory.createTitledBorder("Infix to Postfix"));
+        TitledBorder boarderLine = new TitledBorder(BorderFactory.createTitledBorder("Infix to Postfix"));
         boarderLine.setTitleJustification(TitledBorder.CENTER);
         mainPanel.setBorder(boarderLine);
 
-        infixLabel = new JLabel("Infix Expression:");
+        JLabel infixLabel = new JLabel("Infix Expression:");
         infixLabel.setBounds(120, 30, 150, 35);
         infixText = new JTextField();
         infixText.setBounds(120, 60, 150, 35);
@@ -36,16 +40,16 @@ public class mainGUI extends JFrame implements ActionListener{
         convertToPostfix.setBounds(315, 55, 120, 23);
         convertToPostfix.addActionListener(this);
 
-        postfixLabel = new JLabel("Postfix Expression:");
+        JLabel postfixLabel = new JLabel("Postfix Expression:");
         postfixLabel.setBounds(483, 30, 250, 35);
         postfixText = new JTextField();
         postfixText.setBounds(483, 60, 150, 35);
 
-        evalBorder = BorderFactory.createTitledBorder("Postfix Evaluation");
+        TitledBorder evalBorder = BorderFactory.createTitledBorder("Postfix Evaluation");
         evalBorder.setTitleJustification(TitledBorder.LEFT);
 
         displayPostfixEval = new JTextArea(20, 40);
-        textScroll = new JScrollPane(displayPostfixEval);
+        JScrollPane textScroll = new JScrollPane(displayPostfixEval);
         textScroll.setBounds(50, 140, 690, 300);
 
         textScroll.setBorder(evalBorder);
@@ -73,26 +77,33 @@ public class mainGUI extends JFrame implements ActionListener{
             return;
         }
 
-        String enterInfixExpression = infixText.getText();
-        try {
-            String postfixEx = InfixToPostfix.toPostfix(enterInfixExpression);
-            postfixText.setText(postfixEx);
+        String enterInfix = infixText.getText();
+        try{
+            String convertPostfix = InfixToPostfix.toPostfix(enterInfix);
+            postfixText.setText(convertPostfix);
 
-            displayText.evaluate(postfixEx);
-            displayPostfixEval.setText(displayText.getPostfixTable());
-        } catch (StackUnderflowException | StackException | NumberFormatException exception) {
-            String errorMessage = (exception instanceof NumberFormatException) ?
-                    "Error: Invalid operand in the expression." :
-                    "Error: Postfix evaluation failed.";
+            displayText = new PostfixEval(displayPostfixEval);
+            displayText.evaluate(convertPostfix);
 
-            JOptionPane.showMessageDialog(this, errorMessage, "ERROR", JOptionPane.ERROR_MESSAGE);
+            String postfixEvalTable = displayText.getPostfixTable();
+            displayPostfixEval.setText(postfixEvalTable);
+        } catch (StackUnderflowException | NumberFormatException | StackException exceptions) {
+            String promptMessage;
+
+            if (exceptions instanceof NumberFormatException) {
+                promptMessage = "Error: Invalid operands.";
+            } else {
+                promptMessage = "Error: Postfix expression failed to evaluate.";
+            }
+
+            JOptionPane.showMessageDialog(this, promptMessage, "ERROR", JOptionPane.ERROR_MESSAGE );
         }
     }
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            mainGUI hello = new mainGUI();
-            hello.setVisible(true);
+            MainGUI displayGUI = new MainGUI();
+            displayGUI.setVisible(true);
         });
     }
 }
