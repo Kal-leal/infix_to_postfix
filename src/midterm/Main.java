@@ -1,4 +1,4 @@
-/*
+
 package midterm;
 
 import midterm.MyStack.StackUnderflowException;
@@ -84,9 +84,11 @@ public class Main {
         userInput.nextLine(); // Consume the newline character from the previous input
         postfixExpression = userInput.nextLine();
 
-        // Create an instance of PostfixEval
-        PostfixEval postfixEvaluator = new PostfixEval();
+        // Create an instance of javax.swing.JTextArea if needed
+        javax.swing.JTextArea textArea = new javax.swing.JTextArea();
 
+        // Create an instance of PostfixEval with the javax.swing.JTextArea
+        PostfixEval postfixEvaluator = new PostfixEval(textArea);
         try {
             // Call the evaluate method to perform postfix evaluation
             postfixEvaluator.evaluate(postfixExpression);
@@ -96,7 +98,7 @@ public class Main {
     }
 }
 
- */
+
 
 
 
