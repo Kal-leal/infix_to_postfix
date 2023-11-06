@@ -53,6 +53,7 @@ public class PostfixEval {
 
     private boolean isNumeric(String str) {
         try {
+            // Check if the string is a valid number
             Double.parseDouble(str);
             return true;
         } catch (NumberFormatException e) {
@@ -86,13 +87,16 @@ public class PostfixEval {
                 result = Math.pow(operand1Value, operand2Value);
                 break;
             default:
+                // Invalid operator
                 throw new StackException("Unexpected value: " + operator);
         }
+        // Format the result to two decimal places
         return String.format("%.2f", result);
     }
 
     private boolean isOperator(String token) {
         for (String i : operators) {
+            // Check if the token is an operator
             if (token.equalsIgnoreCase(i))
                 return true;
         }
