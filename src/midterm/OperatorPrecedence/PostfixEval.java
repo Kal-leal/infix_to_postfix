@@ -26,32 +26,19 @@ public class PostfixEval {
         postfixTable.append(String.format("%-10s %-20s %-20s %-10s %-10s\n", "Symbol", "Operand 1", "Operator 2", "Value", "Operand Stack"));
         for (String symbol : tokens) {
             if (!isOperator(symbol)) {
-                if (isNumeric(symbol)) {
-                    operandStack.push(symbol);
-                    operandStackString += symbol;
-                    postfixTable.append(String.format("%-10s %-25s %-25s %-10s %-20s\n", symbol, postfixExpression, operandStackString, "", operandStackString));
-                } else {
-                    // Handle the case of an invalid operand (non-numeric)
-                    JOptionPane.showMessageDialog(postfixEvaluate, "Invalid operand encountered: " + symbol, "Error", JOptionPane.ERROR_MESSAGE);
-                    return; // Exit the method
-                }
+                operandStack.push(symbol);
+                postfixTable.append(String.format("%-10s %-20s %-20s %-10s %-10s\n",
+                        symbol, "", "", "", operandStack.peek()));
             } else {
                 if (operandStack.size() < 2) {
                     throw new StackException("Not enough operands for operator: " + symbol);
                 }
-
-                operandStackShortener = 4;
-                operand2 = operandStack.pop();
-                operand1 = operandStack.pop();
-                operandStack.push(equate(operand1, operand2, symbol));
-                if (operand1.length() != 1) {
-                    operandStackShortener += operand1.length() - 1;
-                } else if (operand2.length() != 1) {
-                    operandStackShortener += operand2.length() - 1;
-                }
-                operandStackString = operandStackString.substring(0, operandStackString.length() - operandStackShortener);
-                operandStackString += operandStack.peek();
-                postfixTable.append(String.format("%-10s %-25s %-25s %-10s %-20s\n", symbol, postfixExpression, operandStackString, operandStack.peek(), operandStackString));
+                String operand2 = operandStack.pop();
+                String operand1 = operandStack.pop();
+                String result = equate(operand1, operand2, symbol);
+                operandStack.push(result);
+                postfixTable.append(String.format("%-10s %-20s %-20s %-10s %-10s\n",
+                        symbol, operand1, operand2, result, operandStack.toString()));
             }
         }
 
@@ -59,7 +46,7 @@ public class PostfixEval {
             throw new StackException("Invalid postfix expression: " + postfixExpression);
         }
 
-        postfixTable.append(String.format("\nValue of the evaluated postfix expression:\t" + operandStack.peek()));
+        postfixTable.append("\nValue of the evaluated postfix expression:\t" + operandStack.peek());
         postfixEvaluate.setText(postfixTable.toString());
         System.out.println(postfixTable.toString());
     }
