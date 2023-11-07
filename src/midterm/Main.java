@@ -1,4 +1,3 @@
-
 package midterm;
 
 import midterm.MyStack.StackUnderflowException;
@@ -80,25 +79,18 @@ public class Main {
     public static void postfixEvaluator() throws StackUnderflowException, StackException {
         System.out.println("=====----Postfix Evaluation----=====");
         String postfixExpression;
+        //"6 2 3 + - 3 8 2 / + * 2 ^ 3 +" example postfix
         System.out.print("Enter the postfix expression you want to evaluate: ");
         userInput.nextLine(); // Consume the newline character from the previous input
         postfixExpression = userInput.nextLine();
 
-        // Create an instance of javax.swing.JTextArea if needed
-        javax.swing.JTextArea textArea = new javax.swing.JTextArea();
+//        // Create an instance of javax.swing.JTextArea if needed
+//        javax.swing.JTextArea textArea = new javax.swing.JTextArea();
 
         // Create an instance of PostfixEval with the javax.swing.JTextArea
-        PostfixEval postfixEvaluator = new PostfixEval(textArea);
-        try {
-            // Call the evaluate method to perform postfix evaluation
-            postfixEvaluator.evaluate(postfixExpression);
-        } catch (StackException e) {
-            System.out.println("Error during postfix evaluation: " + e.getMessage());
-        }
+        PostfixEval postfixEvaluator = new PostfixEval();
+
+        // Call the evaluate method to perform postfix evaluation
+        postfixEvaluator.evaluatePostfix(postfixExpression);
     }
 }
-
-
-
-
-

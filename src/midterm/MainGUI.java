@@ -62,7 +62,7 @@ public class MainGUI extends JFrame implements ActionListener{
         mainPanel.add(textScroll);
         mainPanel.add(new JLabel());
 
-        displayText = new PostfixEval(displayPostfixEval);
+//        displayText = new PostfixEval(displayPostfixEval);
 
         setTitle("Expression Converter");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -73,31 +73,31 @@ public class MainGUI extends JFrame implements ActionListener{
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() != convertToPostfix) {
-            return;
-        }
-
-        String enterInfix = infixText.getText();
-        try{
-            String convertPostfix = InfixToPostfix.toPostfix(enterInfix);
-            postfixText.setText(convertPostfix);
-
-            displayText = new PostfixEval(displayPostfixEval);
-            displayText.evaluate(convertPostfix);
-
-            String postfixEvalTable = displayText.getPostfixTable();
-            displayPostfixEval.setText(postfixEvalTable);
-        } catch (StackUnderflowException | NumberFormatException | StackException exceptions) {
-            String promptMessage;
-
-            if (exceptions instanceof NumberFormatException) {
-                promptMessage = "Error: Invalid operands.";
-            } else {
-                promptMessage = "Error: Postfix expression failed to evaluate.";
-            }
-
-            JOptionPane.showMessageDialog(this, promptMessage, "ERROR", JOptionPane.ERROR_MESSAGE );
-        }
+//        if (e.getSource() != convertToPostfix) {
+//            return;
+//        }
+//
+//        String enterInfix = infixText.getText();
+//        try{
+//            String convertPostfix = InfixToPostfix.toPostfix(enterInfix);
+//            postfixText.setText(convertPostfix);
+//
+//            displayText = new PostfixEval(displayPostfixEval);
+//            displayText.evaluate(convertPostfix);
+//
+//            String postfixEvalTable = displayText.getPostfixTable();
+//            displayPostfixEval.setText(postfixEvalTable);
+//        } catch (StackUnderflowException | NumberFormatException | StackException exceptions) {
+//            String promptMessage;
+//
+//            if (exceptions instanceof NumberFormatException) {
+//                promptMessage = "Error: Invalid operands.";
+//            } else {
+//                promptMessage = "Error: Postfix expression failed to evaluate.";
+//            }
+//
+//            JOptionPane.showMessageDialog(this, promptMessage, "ERROR", JOptionPane.ERROR_MESSAGE );
+//        }
     }
 
     public static void main(String[] args) {
