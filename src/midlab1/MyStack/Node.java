@@ -1,4 +1,4 @@
-package midterm.MyStack;
+package midlab1.MyStack;
 
 public class Node<T> {
     private T datum;

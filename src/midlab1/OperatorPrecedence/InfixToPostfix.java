@@ -1,7 +1,7 @@
-package midterm.OperatorPrecedence;
+package midlab1.OperatorPrecedence;
 
-import midterm.MyStack.MyStack;
-import midterm.MyStack.StackUnderflowException;
+import midlab1.MyStack.MyStack;
+import midlab1.MyStack.StackUnderflowException;
 
 public class InfixToPostfix {
     static MyStack operators = new MyStack();

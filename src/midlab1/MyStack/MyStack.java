@@ -1,4 +1,4 @@
-package midterm.MyStack;
+package midlab1.MyStack;
 
 public class MyStack<T> implements MyStackInterface<T> {
     private Node<T> top;

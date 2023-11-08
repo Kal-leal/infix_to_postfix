@@ -1,10 +1,10 @@
-package midterm;
+package midlab1;
 
-import midterm.MyStack.StackUnderflowException;
-import midterm.OperatorPrecedence.PostfixEval;
-import midterm.OperatorPrecedence.StackException;
+import midlab1.MyStack.StackUnderflowException;
+import midlab1.OperatorPrecedence.PostfixEval;
+import midlab1.OperatorPrecedence.StackException;
 
-import static midterm.OperatorPrecedence.InfixToPostfix.toPostfix;
+import static midlab1.OperatorPrecedence.InfixToPostfix.toPostfix;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;

@@ -1,4 +1,4 @@
-package midterm.MyStack;
+package midlab1.MyStack;
 
 public interface MyStackInterface<T> {
     public void push(T item);
